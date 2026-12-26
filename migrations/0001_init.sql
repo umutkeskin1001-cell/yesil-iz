@@ -1,0 +1,48 @@
+CREATE TABLE IF NOT EXISTS admins (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  password_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  admin_id INTEGER NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS monthly_records (
+  month TEXT PRIMARY KEY,
+  paper_kg REAL NOT NULL DEFAULT 0,
+  plastic_kg REAL NOT NULL DEFAULT 0,
+  metal_kg REAL NOT NULL DEFAULT 0,
+  glass_kg REAL NOT NULL DEFAULT 0,
+  organic_kg REAL NOT NULL DEFAULT 0,
+  elec_usage REAL NOT NULL DEFAULT 0,
+  elec_reference REAL NOT NULL DEFAULT 0,
+  elec_bill REAL NOT NULL DEFAULT 0,
+  elec_ref_bill REAL NOT NULL DEFAULT 0,
+  water_usage REAL NOT NULL DEFAULT 0,
+  water_reference REAL NOT NULL DEFAULT 0,
+  water_bill REAL NOT NULL DEFAULT 0,
+  water_ref_bill REAL NOT NULL DEFAULT 0,
+  gas_usage REAL NOT NULL DEFAULT 0,
+  gas_reference REAL NOT NULL DEFAULT 0,
+  gas_bill REAL NOT NULL DEFAULT 0,
+  gas_ref_bill REAL NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  ip TEXT PRIMARY KEY,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  reset_at INTEGER NOT NULL
+);
