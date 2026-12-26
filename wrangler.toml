@@ -5,5 +5,5 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "yesil-iz-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "2f0bbe07-b111-43af-987c-e1a948464016"
 migrations_dir = "migrations"
